@@ -1,5 +1,5 @@
-name: GitHub Actions Demo
-run-name: ${{ github.actor }} is testing out GitHub Actions 🚀
+name: roboshop-cart
+run-name: roboshop-cart 🚀
 on: [push]
 jobs:
   build-stage:
