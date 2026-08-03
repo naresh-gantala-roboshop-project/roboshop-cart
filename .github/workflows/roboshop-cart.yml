@@ -1,6 +1,6 @@
 name: roboshop-cart
 run-name: roboshop-cart 🚀
-on: [push]
+on: [push, workflow_dispatch]
 jobs:
   build-stage:
     runs-on: self-hosted
