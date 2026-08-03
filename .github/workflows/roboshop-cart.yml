@@ -9,12 +9,14 @@ jobs:
       - run: pwd
 
   test-stage:
+    needs: build-stage
     runs-on: self-hosted
     steps:
       - run: echo "test stage started"
       - run: pwd
 
   deploy-stage:
+    needs: test-stage
     runs-on: self-hosted
     steps:
       - run: echo "deploy stage started"
