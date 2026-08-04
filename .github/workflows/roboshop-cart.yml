@@ -5,6 +5,7 @@ jobs:
   build-stage:
     runs-on: self-hosted
     steps:
+      - uses: actions/checkout@v4
       - run: echo "build stage started"
       - run: make docker-build
 
