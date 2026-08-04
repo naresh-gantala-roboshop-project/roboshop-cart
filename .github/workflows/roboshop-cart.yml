@@ -6,7 +6,7 @@ jobs:
     runs-on: self-hosted
     steps:
       - run: echo "build stage started"
-      - run: pwd
+      - run: make docker-build
 
   test-stage:
     needs: build-stage
@@ -21,6 +21,3 @@ jobs:
     steps:
       - run: echo "deploy stage started"
       - run: pwd
-
-      #
-#
