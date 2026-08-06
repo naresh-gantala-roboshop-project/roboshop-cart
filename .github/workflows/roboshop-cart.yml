@@ -6,8 +6,10 @@ jobs:
     runs-on: self-hosted
     steps:
       - uses: actions/checkout@v4
-      - run: echo "build stage started"
-      - run: make docker-build
+      - name: Build and Push Docker Image
+        run: |
+          export IMAGE_TAG=$(echo ${{ github.sha }} | cut -c1-7)
+          make docker-build
 
   test-stage:
     needs: build-stage
@@ -20,5 +22,17 @@ jobs:
     needs: test-stage
     runs-on: self-hosted
     steps:
-      - run: echo "deploy stage started"
-      - run: pwd
+      - uses: actions/checkout@v4
+
+      - name: Clone Helm Repo
+        run: |
+          rm -rf /tmp/learn-helm
+          git clone https://${{ secrets.GH_PAT }}@github.com/nareshgantala/learn-helm.git /tmp/learn-helm
+
+      - name: Helm Upgrade cart
+        run: |
+          IMAGE_TAG=$(echo ${{ github.sha }} | cut -c1-7)
+          helm upgrade -i cart /tmp/learn-helm \
+            -f /tmp/learn-helm/values/cart.yaml \
+            --set image.tag=$IMAGE_TAG \
+            -n roboshop-dev
