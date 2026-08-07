@@ -31,8 +31,7 @@ jobs:
 
       - name: Helm Upgrade cart
         run: |
-          IMAGE_TAG=$(echo ${{ github.sha }} | cut -c1-7)
-          helm upgrade -i cart /tmp/learn-helm \
-            -f /tmp/learn-helm/values/cart.yaml \
-            --set image.tag=$IMAGE_TAG \
-            -n roboshop-dev
+          export IMAGE_TAG=$(echo ${{ github.sha }} | cut -c1-7)
+          helm upgrade --install roboshop-cart /tmp/learn-helm \
+            --set app_name=cart \
+            --set image_tag="${IMAGE_TAG}"
