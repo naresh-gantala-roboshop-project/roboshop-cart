@@ -9,7 +9,7 @@ on:
 
 jobs:
   lint:
-    runs-on: self-hosted
+    runs-on: ubuntu-latest
     env:
       ESLINT_USE_FLAT_CONFIG: "false"
     steps:
@@ -30,7 +30,7 @@ jobs:
 
   test:
     needs: lint
-    runs-on: self-hosted
+    runs-on: ubuntu-latest
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -46,3 +46,5 @@ jobs:
 
       - name: Run tests
         run: npm test
+
+        # 

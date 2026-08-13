@@ -3,7 +3,7 @@ run-name: roboshop-cart 🚀
 on: [push, workflow_dispatch]
 jobs:
   build-stage:
-    runs-on: self-hosted
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - name: Build and Push Docker Image
@@ -13,14 +13,14 @@ jobs:
 
   test-stage:
     needs: build-stage
-    runs-on: self-hosted
+    runs-on: ubuntu-latest
     steps:
       - run: echo "test stage started"
       - run: pwd
 
   deploy-stage:
     needs: test-stage
-    runs-on: self-hosted
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
